@@ -1,0 +1,22 @@
+<!doctype html>
+<%- include('head')%>
+
+<html lang="en">
+  <body>
+    <%- include('nav') %>
+    <div class="createclass">
+      <form action="/blogs" method="POST">
+        <label for="title">Blog title:</label>
+        <input type="text" name="title" required />
+
+        <label for="snippet">Blog Snippet:</label>
+        <input type="text" name="snippet" required />
+
+        <label for="body">Blog Body:</label>
+        <textarea name="body" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>
