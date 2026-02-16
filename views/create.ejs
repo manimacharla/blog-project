@@ -1,19 +1,20 @@
-<!doctype html>
-<%- include('head')%>
-
+<!DOCTYPE html>
 <html lang="en">
+  <%- include('head') %>
+
   <body>
     <%- include('nav') %>
-    <div class="createclass">
+
+    <div class="create-container">
       <form action="/blogs" method="POST">
-        <label for="title">Blog title:</label>
+        <label>Blog Title:</label>
         <input type="text" name="title" required />
 
-        <label for="snippet">Blog Snippet:</label>
+        <label>Blog Snippet:</label>
         <input type="text" name="snippet" required />
 
-        <label for="body">Blog Body:</label>
-        <textarea name="body" required></textarea>
+        <label>Blog Body:</label>
+        <textarea name="body" rows="6" required></textarea>
 
         <button type="submit">Submit</button>
       </form>
