@@ -8,7 +8,7 @@
     <div class="blog-list">
       <% blogs.forEach((blog) => { %>
         <div class="blog-card">
-          <a href="/index/<%= blog._id %>">
+          <a href="/blogs/<%= blog._id %>">
             <h2><%= blog.title %></h2>
             <p><%= blog.snippet %></p>
           </a>

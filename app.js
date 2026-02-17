@@ -19,31 +19,21 @@ app.get("/create", (req, res) => {
   res.render("create");
 });
 
-app.get("/blogs", (req, res) => {
-  Blog.find()
-    .then((result) => {
-      res.send(result);
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-});
-
 app.get("/about", (req, res) => {
   res.render("about");
 });
 
-app.get("/index", (req, res) => {
+app.get("/blogs", (req, res) => {
   Blog.find()
     .then((result) => {
-      res.render("index", { blogs: result });
+      res.render("blogs", { blogs: result });
     })
     .catch((err) => {
       console.log(err);
     });
 });
 
-app.get("/index/:id", (req, res) => {
+app.get("/blogs/:id", (req, res) => {
   const id = req.params.id;
 
   Blog.findById(id)
@@ -64,7 +54,7 @@ app.post("/blogs", (req, res) => {
   blogs
     .save()
     .then(() => {
-      res.redirect("/index");
+      res.redirect("/blogs");
     })
     .catch((err) => {
       console.log(err);
