@@ -8,9 +8,9 @@
 
 /* Body */
 body {
-  background-color: #f4f6f9;
+  background: linear-gradient(135deg, #f4f6f9, #e9eef5);
   color: #333;
-  padding: 20px;
+  padding: 30px;
 }
 
 /* Header */
@@ -19,10 +19,14 @@ body {
   justify-content: space-between;
   align-items: center;
   background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-  margin-bottom: 20px;
+  padding: 25px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  margin-bottom: 30px;
+}
+.header-container .blog-head a {
+  text-decoration: none;
+  color: black;
 }
 
 /* Navbar */
@@ -35,71 +39,179 @@ body {
   font-weight: 500;
   color: #555;
   text-decoration: none;
-  transition: 0.3s;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
 .navbar a:hover {
   color: white;
   background-color: #0077ff;
-  padding: 6px 12px;
-  border-radius: 8px;
 }
 
-/* Blog List */
+/* Blog List Layout */
 .blog-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 30px;
+  max-width: 900px;
+  margin: 40px auto;
 }
 
-/* Blog Card */
+/* Remove link underline globally */
+.blog-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Cinematic Blog Card */
+.blog-card::before {
+  pointer-events: none;
+}
 .blog-card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
-  transition: 0.3s;
+  background: linear-gradient(145deg, #ffffff, #f3f6fb);
+  padding: 30px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.06),
+    0 4px 10px rgba(0, 0, 0, 0.03);
 }
 
+/* Subtle cinematic glow */
+.blog-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 119, 255, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Hover Effect */
 .blog-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-8px) scale(1.01);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 8px 20px rgba(0, 119, 255, 0.15);
 }
 
-.blog-card h2,
-.blog-card h1 {
-  margin-bottom: 10px;
+.blog-card:hover::before {
+  opacity: 1;
+}
+
+/* Title Styling */
+.blog-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1c1c1c;
+  transition: color 0.3s ease;
+}
+
+/* Snippet Styling */
+.blog-card p {
+  color: #555;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* Title hover color */
+.blog-card:hover h2 {
+  color: #0077ff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .blog-list {
+    padding: 0 15px;
+  }
+
+  .blog-card {
+    padding: 20px;
+  }
+}
+/* Buttons */
+button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+/* Delete Button */
+.delete-btn {
+  background-color: #ff4d4f;
+  color: white;
+  margin-top: 15px;
+}
+
+.delete-btn:hover {
+  background-color: #d9363e;
+  transform: scale(1.05);
 }
 
 /* Form Section */
 .create-container {
-  padding: 30px;
+  padding: 40px 20px;
 }
 
 .create-container form {
   max-width: 600px;
   margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 18px;
 }
 
 .create-container input,
 .create-container textarea {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: border 0.3s ease;
+}
+
+.create-container input:focus,
+.create-container textarea:focus {
+  border-color: #0077ff;
+  outline: none;
 }
 
 .create-container button {
   background-color: #0077ff;
   color: white;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  padding: 12px;
+  font-size: 15px;
 }
 
 .create-container button:hover {
   background-color: #005ecb;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  body {
+    padding: 15px;
+  }
 }

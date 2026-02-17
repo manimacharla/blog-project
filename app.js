@@ -2,6 +2,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Blog = require("./models/blog");
 
+const blogRoutes = require("./routes/blogRoutes");
+
 const app = express();
 
 // Middleware
@@ -15,57 +17,21 @@ const Dburl =
 
 // Routes
 
-app.get("/create", (req, res) => {
-  res.render("create");
+app.get("/", (req, res) => {
+  res.redirect("blogs");
 });
 
 app.get("/about", (req, res) => {
   res.render("about");
 });
 
-app.get("/blogs", (req, res) => {
-  Blog.find()
-    .then((result) => {
-      res.render("blogs", { blogs: result });
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-});
-
-app.get("/blogs/:id", (req, res) => {
-  const id = req.params.id;
-
-  Blog.findById(id)
-    .then((result) => {
-      res.render("details", {
-        title: result.title,
-        respond: result.body,
-      });
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-});
-
-app.post("/blogs", (req, res) => {
-  const blogs = new Blog(req.body);
-
-  blogs
-    .save()
-    .then(() => {
-      res.redirect("/blogs");
-    })
-    .catch((err) => {
-      console.log(err);
-    });
-});
+// Blog Routing
+app.use(blogRoutes);
 
 // 404 handler
 app.use((req, res) => {
   res.status(404).render("404");
 });
-
 // Database Connection
 mongoose
   .connect(Dburl)
